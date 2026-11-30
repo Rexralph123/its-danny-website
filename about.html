@@ -3,29 +3,56 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- ══ PAGE LOADER: critical CSS (inline so it paints before anything else) ══ -->
+<style>
+#page-loader{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#0A0806;cursor:progress;transition:opacity .5s ease,visibility .5s ease}
+#page-loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+body.is-loading{overflow:hidden}
+body.is-loading .hero-badge,body.is-loading .hero-h1,body.is-loading .hero-sub,body.is-loading .hero-actions,body.is-loading .hero-stats,body.is-loading .hero-eyebrow,body.is-loading .page-hero-eyebrow,body.is-loading .page-hero h1,body.is-loading .page-hero-sub{animation-play-state:paused}
+.pl-inner{text-align:center;width:min(80vw,360px)}
+.pl-logo{display:block;width:72px;height:72px;margin:0 auto 1.1rem;object-fit:contain;opacity:0;transform:scale(.9);animation:plIn .6s ease 0s forwards}
+.pl-brand{display:flex;justify-content:center;white-space:nowrap;font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:400;font-size:clamp(2.6rem,10vw,4rem);letter-spacing:.1em;line-height:1;color:#F4EFE4}
+.pl-brand span{opacity:0;transform:translateY(14px);animation:plIn .5s ease forwards}
+.pl-brand .pl-gap{width:.35em}
+.pl-brand span:nth-child(1){animation-delay:.15s}.pl-brand span:nth-child(2){animation-delay:.22s}.pl-brand span:nth-child(3){animation-delay:.29s}
+.pl-brand span:nth-child(5){animation-delay:.40s}.pl-brand span:nth-child(6){animation-delay:.47s}.pl-brand span:nth-child(7){animation-delay:.54s}
+.pl-brand span:nth-child(8){animation-delay:.61s}.pl-brand span:nth-child(9){animation-delay:.68s}
+.pl-sub{margin:.6rem 0 1.6rem;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.1rem;letter-spacing:.3em;color:#E8A84A;opacity:0;animation:plIn .5s ease .85s forwards}
+#page-loader .pl-logo,#page-loader .pl-brand span,#page-loader .pl-sub{animation-play-state:paused}
+#page-loader.pl-ready .pl-logo,#page-loader.pl-ready .pl-brand span,#page-loader.pl-ready .pl-sub{animation-play-state:running}
+.pl-bar{height:2px;width:100%;background:rgba(244,239,228,.14);overflow:hidden}
+.pl-bar-fill{height:100%;width:0%;background:#C87E17;transition:width .3s ease}
+@keyframes plIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pl-logo,.pl-brand span,.pl-sub{animation:none!important;opacity:1;transform:none}}
+</style>
+<!-- Failsafe: even if loader.js fails to load, the loader can never trap the visitor -->
+<script>
+setTimeout(function(){var l=document.getElementById('page-loader');if(l)l.classList.add('pl-ready');},2500);
+setTimeout(function(){var l=document.getElementById('page-loader');if(l)l.classList.add('hide');if(document.body)document.body.classList.remove('is-loading');},7000);
+</script>
     <title>About ITS DANNY African Couture</title>
-    <link rel="icon" type="image/png" href="public/images/logo black bg.jpeg">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Barlow:wght@300;400;500;600&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="style.css">
-    <script src="christmas.js"></script>
+    <link rel="icon" type="image/jpeg" href="public/images/logo black bg.jpeg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Barlow:wght@300;400;500;600&display=swap" media="print" onload="this.media='all';this.dataset.ready='1'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Barlow:wght@300;400;500;600&display=swap"></noscript>
+    <link rel="stylesheet" href="style.css?v=4">
 </head>
 
-<body>
+<body class="is-loading">
 <!-- ══ PAGE LOADER ══ -->
 <div id="page-loader" role="status" aria-live="polite">
   <div class="pl-inner">
-    <img class="pl-logo" src="public/images/logo_no_bg.png" alt="">
-    <h1 class="pl-brand" aria-label="ITS DANNY">
+    <img class="pl-logo" src="public/images/logo_no_bg.png" alt="" width="72" height="72" fetchpriority="high" onerror="this.style.display='none'">
+    <div class="pl-brand" role="img" aria-label="ITS DANNY">
       <span>I</span><span>T</span><span>S</span><span class="pl-gap"></span><span>D</span><span>A</span><span>N</span><span>N</span><span>Y</span>
-    </h1>
+    </div>
     <p class="pl-sub">African Couture</p>
     <div class="pl-bar"><div class="pl-bar-fill"></div></div>
   </div>
 </div>
-<script src="loader.js"></script>
-<noscript><style>#page-loader{display:none!important}</style></noscript>
+<script src="loader.js?v=4"></script>
+<noscript><style>#page-loader{display:none!important}body.is-loading{overflow:auto!important}body.is-loading *{animation-play-state:running!important}</style></noscript>
     <div class="cursor">
         <div class="cursor-ring"></div>
         <div class="cursor-dot"></div>
@@ -482,6 +509,8 @@
   </div>
 </footer>
 
+<!-- ══ SCRIPTS: loaded AFTER the page markup so the loader paints first ══ -->
+<script src="christmas.js?v=4"></script>
     <script>
         /*
         Nav Mobile view Toggle
