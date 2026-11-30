@@ -4383,3 +4383,115 @@ body.admin-page.login-page {
     .admin-page main { padding: 20px 16px; }
     .admin-page .admin-modal-box .form-row { grid-template-columns: 1fr; }
 }
+
+
+
+/* ════════════════════════════════════════════
+33. PAGE LOADER  (all public pages)
+    Markup + script: #page-loader div and loader.js,
+    placed at the top of <body> on each page.
+════════════════════════════════════════════ */
+
+#page-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ink);
+    transition: opacity .6s ease, visibility .6s ease;
+}
+
+#page-loader.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+body.is-loading {
+    overflow: hidden;
+}
+
+.pl-inner {
+    text-align: center;
+    width: min(80vw, 360px);
+}
+
+.pl-logo {
+    display: block;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 1.1rem;
+    object-fit: contain;
+    opacity: 0;
+    transform: scale(.9);
+    animation: plIn .6s ease 0s forwards;
+}
+
+.pl-brand {
+    display: flex;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-weight: 400;
+    font-size: clamp(2.6rem, 10vw, 4rem);
+    letter-spacing: .1em;
+    line-height: 1;
+    color: var(--cream);
+}
+
+.pl-brand span {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: plIn .5s ease forwards;
+}
+
+.pl-brand .pl-gap { width: .35em; }
+
+.pl-brand span:nth-child(1) { animation-delay: .15s; }
+.pl-brand span:nth-child(2) { animation-delay: .22s; }
+.pl-brand span:nth-child(3) { animation-delay: .29s; }
+.pl-brand span:nth-child(5) { animation-delay: .40s; }
+.pl-brand span:nth-child(6) { animation-delay: .47s; }
+.pl-brand span:nth-child(7) { animation-delay: .54s; }
+.pl-brand span:nth-child(8) { animation-delay: .61s; }
+.pl-brand span:nth-child(9) { animation-delay: .68s; }
+
+.pl-sub {
+    margin: .6rem 0 1.6rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    letter-spacing: .3em;
+    color: var(--amber2);
+    opacity: 0;
+    animation: plIn .5s ease .85s forwards;
+}
+
+.pl-bar {
+    height: 2px;
+    width: 100%;
+    background: rgba(244, 239, 228, .14);
+    overflow: hidden;
+}
+
+.pl-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--amber);
+    transition: width .3s ease;
+}
+
+@keyframes plIn {
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pl-logo,
+    .pl-brand span,
+    .pl-sub {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}

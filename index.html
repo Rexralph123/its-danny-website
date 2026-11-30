@@ -8,6 +8,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,500&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
 <link rel="stylesheet" href="style.css">
+<script src="christmas.js"></script>
 <!-- EmailJS — must load before any emailjs.send() call -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>emailjs.init({ publicKey: "VxJO6kQ_TLTc5QKC3" });</script>
@@ -16,6 +17,19 @@
 <script src="supabase-client.js"></script>
 </head>
 <body>
+<!-- ══ PAGE LOADER ══ -->
+<div id="page-loader" role="status" aria-live="polite">
+  <div class="pl-inner">
+    <img class="pl-logo" src="public/images/logo_no_bg.png" alt="">
+    <h1 class="pl-brand" aria-label="ITS DANNY">
+      <span>I</span><span>T</span><span>S</span><span class="pl-gap"></span><span>D</span><span>A</span><span>N</span><span>N</span><span>Y</span>
+    </h1>
+    <p class="pl-sub">African Couture</p>
+    <div class="pl-bar"><div class="pl-bar-fill"></div></div>
+  </div>
+</div>
+<script src="loader.js"></script>
+<noscript><style>#page-loader{display:none!important}</style></noscript>
 
 <div class="cursor"><div class="cursor-ring"></div><div class="cursor-dot"></div></div>
 <div class="toast" id="toast"></div>
@@ -60,7 +74,7 @@
   <div class="hero-left">
     <span class="hero-badge">New Collection — 2026</span>
     <h1 class="hero-h1">DRESSED<br>IN<br><em>Heritage.</em></h1>
-    <p class="hero-sub">Custom-tailored African menswear. We take your measurements, you pick your design — we bring it to life. Made bold. Worn with pride.</p>
+    <p class="hero-sub">Custom-tailored African menswear. We take your measurements, you pick your design, we bring it to life. Made bold. Worn with pride.</p>
     <div class="hero-actions">
       <a href="Shop.html" class="btn-hero-primary"><span>Browse Collection</span></a>
       <a href="#booking" class="btn-hero-ghost">Book a fitting →</a>

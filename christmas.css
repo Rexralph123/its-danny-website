@@ -1,0 +1,225 @@
+/* ═══════════════════════════════════════════════════════════
+   ITS DANNY — CHRISTMAS THEME
+   Loaded by christmas.js. Everything is scoped under html.xmas,
+   so removing the <script> line from a page removes the theme.
+   Palette: crimson + gold + green (also the Pan-African colours),
+   sitting on top of the existing ink / cream / amber tokens.
+═══════════════════════════════════════════════════════════ */
+
+html.xmas {
+    --xmas-red: #A3202B;
+    --xmas-red-2: #D8343F;
+    --xmas-gold-light: #F6D28B;
+}
+
+html.xmas ::selection {
+    background: var(--xmas-red);
+    color: var(--cream);
+}
+
+/* ── Announcement bar (scrolls away; nav slides up to the top) ── */
+html.xmas-has-bar body {
+    padding-top: 36px;
+}
+
+html.xmas-has-bar nav {
+    top: 36px;
+    transition: top .3s ease;
+}
+
+html.xmas-has-bar.xmas-scrolled nav {
+    top: 0;
+}
+
+#xmas-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 101;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 48px 3px;
+    background: var(--xmas-red);
+    color: var(--cream);
+    font: 500 11px/1 'Barlow', sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#xmas-bar::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: repeating-linear-gradient(90deg, var(--amber2) 0 14px, var(--ok) 14px 28px, var(--xmas-red-2) 28px 42px);
+}
+
+#xmas-bar .xmas-main {
+    font-weight: 600;
+}
+
+#xmas-bar .xmas-sub {
+    padding-left: 16px;
+    border-left: 1px solid rgba(244, 239, 228, .35);
+}
+
+#xmas-bar .xmas-cta {
+    color: var(--xmas-gold-light);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 2px;
+    cursor: none;
+    transition: color .2s;
+}
+
+#xmas-bar .xmas-cta:hover {
+    color: var(--white);
+}
+
+#xmas-bar .xmas-close {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background: none;
+    border: 0;
+    color: var(--cream);
+    font-size: 18px;
+    line-height: 1;
+    opacity: .7;
+    cursor: none;
+    transition: opacity .2s;
+}
+
+#xmas-bar .xmas-close:hover {
+    opacity: 1;
+}
+
+@media (max-width: 640px) {
+    #xmas-bar {
+        gap: 12px;
+        padding: 0 40px 3px;
+        font-size: 10px;
+        letter-spacing: .1em;
+    }
+
+    #xmas-bar .xmas-sub {
+        display: none;
+    }
+}
+
+/* ── String lights hanging under the navbar ──
+   Two layers (red/green and gold/warm white) twinkle out of phase. */
+html.xmas nav::before,
+html.xmas nav::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 26px;
+    background-repeat: repeat-x;
+    background-size: 120px 26px;
+    pointer-events: none;
+}
+
+html.xmas nav::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26' viewBox='0 0 120 26'%3E%3Cpath d='M0 2Q30 20 60 2Q90 20 120 2' fill='none' stroke='%235a4a30' stroke-width='1.2'/%3E%3Crect x='14' y='8.5' width='2' height='3' fill='%235a4a30'/%3E%3Ccircle cx='15' cy='14' r='6' fill='%23ff3b45' opacity='.22'/%3E%3Ccircle cx='15' cy='14' r='3' fill='%23ff3b45'/%3E%3Crect x='44' y='8.5' width='2' height='3' fill='%235a4a30'/%3E%3Ccircle cx='45' cy='14' r='6' fill='%2335c27a' opacity='.22'/%3E%3Ccircle cx='45' cy='14' r='3' fill='%2335c27a'/%3E%3Crect x='74' y='8.5' width='2' height='3' fill='%235a4a30'/%3E%3Ccircle cx='75' cy='14' r='6' fill='%23ff3b45' opacity='.22'/%3E%3Ccircle cx='75' cy='14' r='3' fill='%23ff3b45'/%3E%3Crect x='104' y='8.5' width='2' height='3' fill='%235a4a30'/%3E%3Ccircle cx='105' cy='14' r='6' fill='%2335c27a' opacity='.22'/%3E%3Ccircle cx='105' cy='14' r='3' fill='%2335c27a'/%3E%3C/svg%3E");
+    animation: xmasTwinkleA 2.6s ease-in-out infinite;
+}
+
+html.xmas nav::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='26' viewBox='0 0 120 26'%3E%3Cpath d='M0 2Q30 20 60 2Q90 20 120 2' fill='none' stroke='%235a4a30' stroke-width='1.2'/%3E%3Crect x='29' y='10.8' width='2' height='3' fill='%235a4a30'/%3E%3Ccircle cx='30' cy='16.5' r='6' fill='%23ffc857' opacity='.22'/%3E%3Ccircle cx='30' cy='16.5' r='3' fill='%23ffc857'/%3E%3Crect x='89' y='10.8' width='2' height='3' fill='%235a4a30'/%3E%3Ccircle cx='90' cy='16.5' r='6' fill='%23fff1c9' opacity='.22'/%3E%3Ccircle cx='90' cy='16.5' r='3' fill='%23fff1c9'/%3E%3C/svg%3E");
+    animation: xmasTwinkleB 2.6s ease-in-out infinite;
+}
+
+@keyframes xmasTwinkleA {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .45; }
+}
+
+@keyframes xmasTwinkleB {
+    0%, 100% { opacity: .45; }
+    50%      { opacity: 1; }
+}
+
+/* ── Snowfall canvas (drawn by christmas.js) ── */
+#xmas-snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9000;
+}
+
+/* while the page loader is up, let the snow fall over it too */
+body.is-loading #xmas-snow {
+    z-index: 2147483001;
+}
+
+/* ── Page loader ── */
+html.xmas .pl-bar-fill {
+    background: linear-gradient(90deg, var(--xmas-red-2), var(--amber2), var(--ok));
+}
+
+html.xmas .pl-sub {
+    letter-spacing: .34em;
+}
+
+/* ── Footer ── */
+html.xmas footer {
+    position: relative;
+}
+
+html.xmas footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, var(--xmas-red-2) 0 24px, var(--amber2) 24px 48px, var(--ok) 48px 72px);
+}
+
+html.xmas .xmas-greeting {
+    margin: 0 0 32px;
+    padding: 26px 0;
+    text-align: center;
+    border-top: 1px solid rgba(200, 126, 23, .14);
+    border-bottom: 1px solid rgba(200, 126, 23, .14);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    letter-spacing: .02em;
+    color: var(--amber2);
+}
+
+@media (max-width: 768px) {
+    html.xmas .xmas-greeting {
+        font-size: 18px;
+        padding: 20px 8px;
+    }
+}
+
+/* ── Respect reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+    html.xmas nav::before,
+    html.xmas nav::after {
+        animation: none;
+    }
+
+    html.xmas-has-bar nav {
+        transition: none;
+    }
+}
